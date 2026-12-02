@@ -1,19 +1,15 @@
-name: Run tests Action
-run-name: ${{ github.actor }} is testing out GitHub Actions
-on: [push]
+name: Run AI Text Assistant Tests
+
+on:
+  workflow_call:
+
 jobs:
-  Explore-GitHub-Actions:
+  test:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository code
+      - name: Check out repository
         uses: actions/checkout@v6
 
-      - name: List workspace files
-        run: |
-          ls ${{ github.workspace }}
-      
-      - run: echo "This job's status is ${{ job.status }}."
-      
       - name: Set up .NET 10
         uses: actions/setup-dotnet@v4
         with:

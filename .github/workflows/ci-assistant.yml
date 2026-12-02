@@ -1,0 +1,8 @@
+name: CI Assistant
+run-name: ${{ github.actor }} assistant here
+on:
+  workflow_call:
+  push:
+jobs:
+  run_tests:
+    uses: ./.github/workflows/dotnet-tests.yml
